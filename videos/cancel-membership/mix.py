@@ -17,10 +17,10 @@ wd=lambda p,s:next(w['s'] for w in W if w['p']==p and s in w['w'].lower())
 S_=lambda i:P[i]['s'];E_=lambda i:P[i]['e']
 def auto(pts):return np.interp(t,[a for a,_ in pts],[b for _,b in pts])
 sil=wd(16,'silent');dim=wd(21,'dims')
-g=auto([(0,.95),(S_(11)+.35,.95),(S_(11)+.5,0),(S_(12)-.3,0),(S_(12)-.15,1),(sil-.5,1),(sil-.42,0),(S_(18)-.2,0),(S_(18)-.0,.95),(dim,.95),(dim+.6,0),(S_(35)-.35,0),(S_(35)-.1,1.05),(wd(37,'phone')-.32,1.05),(wd(37,'phone')-.24,0),(63,0)])
+g=auto([(0,.95),(S_(11)+.35,.95),(S_(11)+.5,0),(S_(12)-.3,0),(S_(12)-.15,1),(sil-.36,1),(sil-.28,0),(S_(18)-.2,0),(S_(18)-.0,.95),(dim,.95),(dim+.6,0),(S_(35)-.35,0),(S_(35)-.1,1.05),(wd(37,'phone')-.32,1.05),(wd(37,'phone')-.24,0),(63,0)])
 env=np.convolve(np.abs(vo[:,0]),np.ones(4410)/4410,'same');duck=1-.72*np.clip(env/.05,0,1);duck=np.convolve(duck,np.ones(6615)/6615,'same')
 out=vo+mus*(g*duck)[:,None]*db(-2.5)
-amb=load(A+'amb.mp3');amb=np.tile(amb,(int(np.ceil(N/len(amb))),1))[:N];ga=auto([(0,0),(S_(12)-.2,0),(S_(12)-.1,1),(sil-.5,1),(sil-.45,0),(S_(18)-.2,0),(S_(18),.6),(dim,.6),(dim+.6,.0),(63,0)]);out+=amb*db(-37-rms(amb))*ga[:,None]
+amb=load(A+'amb.mp3');amb=np.tile(amb,(int(np.ceil(N/len(amb))),1))[:N];ga=auto([(0,0),(S_(12)-.2,0),(S_(12)-.1,1),(sil-.36,1),(sil-.28,0),(S_(18)-.2,0),(S_(18),.6),(dim,.6),(dim+.6,.0),(63,0)]);out+=amb*db(-37-rms(amb))*ga[:,None]
 def put(x,at,gain=0,dur=None,fo=.15):
     x=x.copy()
     if dur:x=x[:int(dur*SR)]
@@ -63,8 +63,8 @@ bz=wd(11,'doesn')+.1;put(tone(1200,1200,.07,-19,3),S_(11)-.08,fo=.02);put(tone(1
 for k in(0,.17):put(np.sign(tone(165,165,.12,0,1))*db(-23),bz+k,fo=.02)
 put(norm(S['sting'],-13),S_(13)-.12-O['sting'],dur=.5+O['sting'],fo=.3)
 # record scratch as the gym stops, then the dumbbell
-whoosh(sil-.55,-11,.16);put(tone(900,180,.16,-15,9),sil-.52,fo=.04)
-dr=wd(17,'drops');put(norm(S['clang'],-10),dr+.0-O['clang']);put(tone(95,40,.3,-12,13),dr,fo=.05);put(norm(S['clang'],-19),dr+.35-O['clang'],dur=.5)
+whoosh(sil-.3,-17,.16);put(tone(900,180,.16,-21,9),sil-.28,fo=.04)
+dr=wd(17,'drops')+.34;put(norm(S['clang'],-8),dr+.0-O['clang']);put(tone(95,40,.3,-12,13),dr,fo=.05);put(norm(S['clang'],-22),dr+.25-O['clang'],dur=.3)
 whoosh(S_(18)+.3,-18,.25)
 for k in range(9):whoosh(S_(19)+.2+k*.12,-23,.1)
 put(norm(S['clang'],-24),wd(20,'witness')-O['clang'],dur=.5)
