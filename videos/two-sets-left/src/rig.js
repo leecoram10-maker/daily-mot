@@ -98,7 +98,7 @@ export class Guy{
    seg(l.th,e,hj);seg(l.sho,hj.clone().lerp(e,.55),hj);l.kn.position.copy(e);seg(l.sn,w,e);seg(l.so,w.clone().lerp(e,.02),w.clone().lerp(e,.26));l.ft.position.copy(w).add(V(0,-.09,0));l.ft.rotation.set(fp,fy,0,'YXZ')});
   // face
   this.skinM.color.copy(this.base);this.headM.color.copy(this.base).lerp(new T.Color(p.flushC),p.flush);this.noseM.color.copy(this.nbase).lerp(new T.Color(p.flushC),p.flush*.9);
-  this.eyes.forEach((e,i)=>{const s=i?-1:1;const wink=p.twitch&&i?p.twitch:0;e.g.scale.set(p.eye,p.eye,1);e.p.position.x=clamp(p.look[0],-1,1)*.022;e.p.position.y=clamp(p.look[1],-1,1)*.02;e.p.scale.set(p.pupil,p.pupil,.5);const L=clamp(p.lid+wink);e.lid.visible=L>.03;e.lid.rotation.x=lerp(-1.35,1.62,L);e.lid.material.color.copy(this.headM.color).multiplyScalar(.93)});
+  this.eyes.forEach((e,i)=>{const s=i?-1:1;const wink=p.twitch&&i?p.twitch:0;e.g.scale.set(p.eye,p.eye,1);e.p.position.x=clamp(p.look[0],-1,1)*.022;e.p.position.y=clamp(p.look[1],-1,1)*.02;e.p.scale.set(p.pupil,p.pupil,.5);const L=clamp(p.lid+wink);e.lid.visible=L>.03;e.p.visible=L<.56;e.lid.rotation.x=lerp(-1.35,1.62,L);e.lid.material.color.copy(this.headM.color).multiplyScalar(.93)});
   this.brows.forEach((b,i)=>{const s=i?-1:1;b.position.y=.206+p.brow[0]*.022+(p.eye-1)*.05;b.rotation.z=-s*p.brow[1]*.55});
   const m=p.m,mw=m.w,mh=Math.max(m.h,.012);this.mm.scale.set(mw,mh,1);this.teeth.visible=!!m.t;this.teeth.scale.set(mw*.86,Math.min(mh*.42,.03),1);this.teeth.position.y=mh*.22;this.mc.forEach((c,i)=>{const s=i?-1:1;c.visible=Math.abs(m.c)>.05;c.position.set(s*(mw/2+.008),m.c*.014,0);c.rotation.z=s*m.c*.75});
   
