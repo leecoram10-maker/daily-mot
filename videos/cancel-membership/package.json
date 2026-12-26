@@ -1,0 +1,12 @@
+{
+  "name": "cancel-membership",
+  "private": true,
+  "description": "Source for the 63-second animated short 'Cancel Membership'",
+  "scripts": {
+    "bundle": "esbuild src/main.js --bundle --format=esm --outfile=bundle.js",
+    "audio": "python3 timeline.py && python3 mix.py",
+    "video": "mkdir -p parts && bash build-video.sh"
+  },
+  "dependencies": { "@fontsource/archivo-black": "^5.0.0", "three": "0.188.0" },
+  "devDependencies": { "esbuild": "0.28.2", "playwright": "*" }
+}
