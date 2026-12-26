@@ -11,3 +11,6 @@ list.txt
 node_modules
 list*.txt
 __pycache__
+s?.jpg
+st*/
+cars.json
