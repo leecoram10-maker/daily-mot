@@ -4,7 +4,7 @@ const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),sm=(a,b,x)=>{x=cl((x-a)/(b-a));r
 let seed=7;const R=()=>((seed=(seed*1664525+1013904223)>>>0)/4294967296),rr=(a,b)=>a+(b-a)*R();
 const keys=(K)=>t=>{let i=0;while(i<K.length-2&&t>K[i+1][0])i++;return mix(K[i][1],K[i+1][1],sm(K[i][0],K[i+1][0],t))};
 const wob=(t,s)=>Math.sin(t*1.7+s)*.5+Math.sin(t*2.9+s*2.3)*.3+Math.sin(t*5.3+s*4.1)*.2;
-const jit=(t,s)=>Math.sin(t*47+s)*.5+Math.sin(t*71+s*3)*.5;
+const jit=(t,s)=>Math.sin(t*11+s)*.5+Math.sin(t*17.3+s*3)*.5;
 const out=document.createElement('canvas');out.width=W;out.height=H;const ctx=out.getContext('2d');const hud=makeHud(ctx);
 const ren=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});ren.setSize(W,H);ren.autoClear=true;ren.shadowMap.enabled=true;ren.shadowMap.type=T.PCFShadowMap;ren.toneMapping=T.ACESFilmicToneMapping;
 const V=(x,y,z)=>new T.Vector3(x,y,z),C=c=>new T.Color(c);
@@ -34,7 +34,9 @@ float nx=1.-bnd(r.y,12.),nz=1.-bnd(r.x,12.);c=mix(c,vec3(.75,.46,.06),max(bnd(ab
 float dash=step(.55,fract(p.y/9.)),dx=step(.55,fract(p.x/9.));c=mix(c,vec3(.8),max(bnd(abs(r.x)-4.1,.09)*nx*dash,bnd(abs(r.y)-4.1,.09)*nz*dx)*rd);
 float zx=bnd(abs(r.y)-10.,1.3)*step(.5,fract(r.x/1.4))*bnd(r.x,7.),zz=bnd(abs(r.x)-10.,1.3)*step(.5,fract(r.y/1.4))*bnd(r.y,7.);c=mix(c,vec3(.8),max(zx,zz)*smoothstep(1500.,300.,dd));
 diffuseColor.rgb=mix(c,fc,field);}`)};
-const city=new T.Group();S.add(city);const gr=new T.Mesh(new T.PlaneGeometry(60000,60000,1,1),gm);gr.rotation.x=-Math.PI/2;gr.receiveShadow=true;city.add(gr);
+// near ground is a fine grid: on one huge sheet the road lines wobble from rounding error
+const gridG=(near,far,n)=>{const p=[],ax=[-far,-far/3];for(let i=0;i<=n;i++)ax.push(-near+2*near*i/n);ax.push(far/3,far);const m=ax.length,ix=[];for(const y of ax)for(const x of ax)p.push(x,y,0);for(let j=0;j<m-1;j++)for(let i=0;i<m-1;i++){const a=j*m+i;ix.push(a,a+1,a+m,a+1,a+m+1,a+m)}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setIndex(ix);g.computeVertexNormals();return g};
+const city=new T.Group();S.add(city);const gr=new T.Mesh(gridG(1500,30000,100),gm);gr.rotation.x=-Math.PI/2;gr.receiveShadow=true;city.add(gr);
 // buildings: windows from world position
 const bm=lam(0xffffff);bm.onBeforeCompile=s=>{s.vertexShader='varying vec3 wP;varying vec3 wN;varying float vH;\n'+s.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
 mat4 mm=modelMatrix;

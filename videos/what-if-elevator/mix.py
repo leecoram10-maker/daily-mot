@@ -30,21 +30,6 @@ bed(wind(n1),.12,wind(n2))
 for f in range(2,41):
     a=np.interp(f,fl[:int(16*SR)],t[:int(16*SR)]);x=T(.16);add(bp(nz(.16),90,420)*np.sin(np.pi*x/.16)**2,a-.09,.42)
     if f%5==0:add(bell(1320,.35),a,.05)
-# lift music, small tinny ceiling speaker; it never stops, not even in space
-def ep(f,d,v=1):x=T(d);return v*(np.sin(2*np.pi*f*x+1.1*np.exp(-x*5)*np.sin(2*np.pi*f*2*x))+.25*np.sin(4*np.pi*f*x))*np.exp(-x*2.2)*np.minimum(1,x/.006)*np.minimum(1,(d-x)/.02)
-hz=lambda m:440*2**((m-69)/12)
-b=60/126;MU=np.zeros(int(66*SR));
-def m_(x,at):i=int(at*SR);j=min(len(MU),i+len(x));MU[i:j]+=x[:max(0,j-i)]
-CH=[(48,[64,67,71,74]),(45,[64,67,72,76]),(50,[65,69,72,76]),(43,[65,69,71,76])]
-MEL=[[(0,79),(1.5,76),(2.5,74),(3,76)],[(0,72),(1.5,76),(2.5,79),(3,81)],[(0,77),(1,76),(2,74),(3,77)],[(.5,76),(1.5,74),(2.5,71),(3,74)],[(0,83),(1.5,79),(2.5,76),(3,79)],[(0,81),(1,79),(2,76),(3,72)],[(0,74),(1.5,77),(2.5,81),(3,79)],[(0,74),(1,71),(2,67)]]
-for bar in range(35):
-    at=bar*4*b;ba,c=CH[bar%4]
-    for q,n in((0,ba),(1.5,ba+7),(2,ba),(3.5,ba+7)):m_(ep(hz(n),.5,.55),at+q*b)
-    for q in(0,1.5,3):[m_(ep(hz(n),.42,.17),at+q*b) for n in c]
-    for q,n in MEL[bar%8]:m_(ep(hz(n),.75,.34),at+q*b)
-    for q in range(8):x=T(.05);m_(bp(nz(.05),6000,None)*np.exp(-x*90)*(.10 if q%2 else .05),at+q*b/2)
-MU=bp(MU,260,3400);rate=env((0,1),(SNAP,1),(SNAP+.15,1.25),(56.8,.32),(57.6,.05),(D,.05));pos=np.cumsum(rate)/SR;mu=np.interp(pos,np.arange(len(MU))/SR,MU)
-bed(mu*env((0,1),(ROOF,1),(ROOF+.05,.25),(ROOF+.5,.75),(24,.6),(33,.62),(47,.6),(STOP,.6),(51,.85),(SNAP,.85),(57.4,.5),(57.7,0),(D,0)),.16)
 # tension drone from floor 41
 dr=sum(np.sin(2*np.pi*f*t+i)*(1+.4*np.sin(2*np.pi*(.11+.03*i)*t)) for i,f in enumerate((49,49.6,73.6,98.3,146.5)));bed(dr*env((0,0),(ROOF+1,0),(22,.35),(40,.8),(49.8,1.35),(STOP,.0),(STOP+.6,.12),(SNAP,.1),(57,.9),(CRASH,1.8),(CRASH+.01,0),(D,0)),.042)
 def beep(f=1050,d=.13):x=T(d);return (np.sin(2*np.pi*f*x)+.2*np.sin(6*np.pi*f*x))*np.minimum(1,x/.004)*np.minimum(1,(d-x)/.03)

@@ -14,14 +14,6 @@ for i in range(len(Q)-1):
         M.add(whoosh(1.5,180+i*12,900+i*130),a+h*.25-.75,v*1.0,-.15);M.add(whoosh(1.5,180+i*12,900+i*130),a+h*.75-.75,v*1.0,.15)
         M.add(creak(.55+i*.03,420-i*24,i+1),a+h*.5-.3,.10+i*.008,.3);M.add(creak(.4+i*.03,520-i*28,i+40),a+h*.98-.25,.07+i*.007,-.3)
     for k in range(5):M.add(metal(.09,k+i*7,1800,6500),a+h*(.45+.03*k)+.02*r.random(),.05,r.uniform(-.6,.6))
-# ice cream van: Greensleeves (traditional), cheap chimes, nearer when you are low
-G=[(0,69,1),(1,72,2),(3,74,1),(4,76,1.5),(5.5,77,.5),(6,76,1),(7,74,2),(9,71,1),(10,67,1.5),(11.5,69,.5),(12,71,1),(13,72,2),(15,69,1),(16,69,1.5),(17.5,68,.5),(18,69,1),(19,71,2),(21,68,1),(22,64,2)]
-def chime(m,d):x=T(d*.42+.35);f=hz(m+12);return bp((np.sin(2*np.pi*f*x+1.5*np.sin(2*np.pi*f*2.01*x)*np.exp(-x*4))+.3*np.sign(np.sin(2*np.pi*f*.5*x)))*np.exp(-x*3)*np.minimum(1,x/.004)*(1+.12*np.sin(2*np.pi*6*x)),600,4200)
-def vol(q):return float(np.interp(q,[0,9,17,24,30,42,50,56,58.7,60.5,62.3],[.05,.06,.09,.11,.08,.05,.04,.03,.02,.07,.26]))
-for at in(1.0,12.4,23.8,35.2,46.6,58.0):
-    for a,m,d in G:
-        q=at+a*.42
-        if q<CR-.02:M.add(chime(m,d)[:int((CR-q)*SR)],q,vol(q),.25)
 for i,q in enumerate(np.arange(16.9,21.5,.44)):M.add(bp(nz(.09),200,900)*np.hanning(int(.09*SR)),q,.28-i*.022,.2)
 dr=sum(np.sin(2*np.pi*f*t+i)*(1+.4*np.sin(2*np.pi*(.11+.03*i)*t)) for i,f in enumerate((49,49.6,73.6,98.3)));M.bed(dr*e((0,0),(21,0),(26,.5),(40,.9),(50,1.4),(SN,1.6),(SN+.02,.2),(59,.3),(CR,1.8),(CR+.01,0),(63,0)),.045)
 M.add(metal(.5,3,900,4000),35.6,.3,.4);M.add(creak(.8,170,6),35.9,.14,.4)

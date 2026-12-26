@@ -6,7 +6,7 @@ export const keys=K=>t=>{let i=0;while(i<K.length-2&&t>K[i+1][0])i++;return mix(
 export const line=K=>t=>{let i=0;while(i<K.length-2&&t>K[i+1][0])i++;return mix(K[i][1],K[i+1][1],cl((t-K[i][0])/(K[i+1][0]-K[i][0])))};
 // smooth monotone curve
 export const curve=P=>{const d=[],k=[],n=P.length;for(let i=0;i<n-1;i++)d[i]=(P[i+1][1]-P[i][1])/(P[i+1][0]-P[i][0]);for(let i=0;i<n;i++)k[i]=i==0?d[0]:i==n-1?d[i-1]:d[i-1]*d[i]<=0?0:2*d[i-1]*d[i]/(d[i-1]+d[i]);return t=>{let i=0;while(i<n-2&&t>P[i+1][0])i++;const h=P[i+1][0]-P[i][0],u=cl((t-P[i][0])/h),a=P[i],b=P[i+1];return(2*u**3-3*u*u+1)*a[1]+(u**3-2*u*u+u)*h*k[i]+(-2*u**3+3*u*u)*b[1]+(u**3-u*u)*h*k[i+1]}};
-export const wob=(t,s)=>Math.sin(t*1.7+s)*.5+Math.sin(t*2.9+s*2.3)*.3+Math.sin(t*5.3+s*4.1)*.2,jit=(t,s)=>Math.sin(t*47+s)*.5+Math.sin(t*71+s*3)*.5;
+export const wob=(t,s)=>Math.sin(t*1.7+s)*.5+Math.sin(t*2.9+s*2.3)*.3+Math.sin(t*5.3+s*4.1)*.2,jit=(t,s)=>Math.sin(t*11+s)*.5+Math.sin(t*17.3+s*3)*.5;
 export const V=(x,y,z)=>new T.Vector3(x,y,z),C=c=>new T.Color(c),lam=(c,o={})=>new T.MeshLambertMaterial({color:c,flatShading:true,...o}),box=(w,h,d,m,x=0,y=0,z=0)=>{const b=new T.Mesh(new T.BoxGeometry(w,h,d),m);b.position.set(x,y,z);b.castShadow=b.receiveShadow=true;return b};
 const cA=(a,b,u)=>C(a).lerp(C(b),u);
 const out=document.createElement('canvas');out.width=W;out.height=H;const ctx=out.getContext('2d'),hud=makeHud(ctx);
@@ -24,7 +24,9 @@ float rx=bnd(x,5.),rz=bnd(z,5.),pv=max(bnd(x,7.2),bnd(z,7.2));float dz=wP.z-floo
 c=mix(c,vec3(.42,.42,.43),max(pv,drv));float rd=max(rx,rz);c=mix(c,vec3(.05,.052,.068),rd);
 c=mix(c,vec3(.75,.46,.06),(bnd(abs(x)-.2,.08)*(1.-bnd(z,8.))+bnd(abs(z)-.2,.08)*(1.-bnd(x,8.)))*rd);
 float f=smoothstep(1500.,1600.,length(wP.xz));c=mix(c,mix(vec3(.2,.28,.09),vec3(.4,.36,.18),hh(floor(wP.xz/310.))),f);diffuseColor.rgb=c;}`)};
-const gr=new T.Mesh(new T.PlaneGeometry(40000,40000),gm);gr.rotation.x=-Math.PI/2;gr.receiveShadow=true;S.add(gr);
+// near ground is a fine grid: on one huge sheet the road lines wobble from rounding error
+const gridG=(near,far,n)=>{const p=[],ax=[-far,-far/3];for(let i=0;i<=n;i++)ax.push(-near+2*near*i/n);ax.push(far/3,far);const m=ax.length,ix=[];for(const y of ax)for(const x of ax)p.push(x,y,0);for(let j=0;j<m-1;j++)for(let i=0;i<m-1;i++){const a=j*m+i;ix.push(a,a+1,a+m,a+1,a+m+1,a+m)}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setIndex(ix);g.computeVertexNormals();return g};
+const gr=new T.Mesh(gridG(1500,20000,100),gm);gr.rotation.x=-Math.PI/2;gr.receiveShadow=true;S.add(gr);
 const col=(g,c)=>{g=g.index?g.toNonIndexed():g;const n=g.attributes.position.count,k=C(c),b=new Float32Array(n*3);for(let i=0;i<n;i++)b.set([k.r,k.g,k.b],i*3);g.setAttribute('color',new T.BufferAttribute(b,3));g.deleteAttribute('uv');return g},bg=(w,h,d,x,y,z,c)=>col(new T.BoxGeometry(w,h,d).translate(x,y,z),c);
 const vc=()=>new T.MeshLambertMaterial({vertexColors:true,flatShading:true});
 export const inst=(g,m,L,f,sh=true)=>{const I=new T.InstancedMesh(g,m,L.length),o=new T.Object3D();L.forEach((l,i)=>{o.rotation.set(0,0,0);o.scale.set(1,1,1);const c=f(o,l,i);o.updateMatrix();I.setMatrixAt(i,o.matrix);if(c!=null)I.setColorAt(i,C(c))});I.castShadow=sh;I.receiveShadow=true;I.frustumCulled=false;S.add(I);return I};

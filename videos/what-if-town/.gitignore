@@ -10,3 +10,4 @@ list.txt
 *.jpg
 node_modules
 list*.txt
+__pycache__
