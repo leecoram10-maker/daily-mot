@@ -1,7 +1,7 @@
 {
   "name": "the-nod",
   "private": true,
-  "description": "Source for the 63-second animated short 'Cancel Membership'",
+  "description": "Source for the 63-second animated short 'The Nod'",
   "scripts": {
     "bundle": "esbuild src/main.js --bundle --format=esm --outfile=bundle.js",
     "audio": "python3 timeline.py && python3 mix.py",
