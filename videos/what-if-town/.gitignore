@@ -1,0 +1,12 @@
+node_modules/
+bundle*.js
+floors.json
+floors.cjs
+seg*/
+st*/
+list.txt
+*.wav
+*.mp4
+*.jpg
+node_modules
+list*.txt

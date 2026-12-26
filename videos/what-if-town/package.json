@@ -1,0 +1,2 @@
+{ "name": "what-if", "private": true, "type": "commonjs", "description": "Source for the first-person 'What if' animated shorts",
+  "dependencies": { "@fontsource/instrument-serif": "^5.0.0", "@fontsource/montserrat": "^5.0.0", "three": "0.188.0" }, "devDependencies": { "esbuild": "0.28.2" } }
