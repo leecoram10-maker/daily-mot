@@ -1,0 +1,40 @@
+// Silverback Steve: one set of drawn parts, shared by the profile picture and the videos.
+const C={ink:'#14151b',fur:'#3b3d49',furD:'#292b35',furL:'#555866',sil:'#b4bac6',silD:'#8b92a1',silL:'#dadee6',skin:'#7d808d',skinD:'#5f626f',skinL:'#9b9eaa',muz:'#8f929e',vest:'#f7c325',vestD:'#d99a12',vestL:'#ffdf6b',gold:'#ffc93c',goldD:'#c98510',goldL:'#fff0a8'};
+const X=540;let id=0;
+/* sym: right-hand side of a shape from top centre to bottom centre, mirrored to close it */
+const sym=(p,s)=>{let d=`M${p[0]},${p[1]}`,cur=p;const back=[];for(const q of s){d+=`C${q.join(',')}`;back.unshift([2*X-q[2],q[3],2*X-q[0],q[1],2*X-cur[0],cur[1]]);cur=[q[4],q[5]]}d+=`L${2*X-cur[0]},${cur[1]}`;for(const b of back)d+=`C${b.join(',')}`;return d+'Z'};
+const P=(d,f,w=11,o='')=>`<path d="${d}" fill="${f}" stroke="${w?C.ink:'none'}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" ${o}/>`;
+const L=(d,w=8,c=C.ink,o='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${o}/>`;
+const both=s=>s+`<g transform="translate(${2*X} 0) scale(-1 1)">${s}</g>`;
+/* a shape with shading kept inside its outline */
+const shaded=(d,f,inner,w=11)=>{const c='c'+id++;return`<clipPath id="${c}"><path d="${d}"/></clipPath>${P(d,f,0)}<g clip-path="url(#${c})">${inner}</g>${P(d,'none',w)}`};
+const soft=(d,c,o=.55,b=9)=>`<path d="${d}" fill="${c}" opacity="${o}" filter="url(#b${b})"/>`;
+const defs=`<defs>${[4,9,18].map(b=>`<filter id="b${b}" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="${b}"/></filter>`).join('')}</defs>`;
+
+const head=({brow=[2,-14],look=[3,1],lid=[.5,.26]}={})=>{
+ const ear=both(P('M728,372C762,340 806,362 802,414C798,462 756,484 726,462Z',C.skinD)+P('M742,392C762,376 784,390 781,416C778,440 758,452 742,444Z',C.skin,6));
+ const hd='M540,104C628,102 694,150 712,232C722,284 750,326 756,392L768,440L750,446L766,500L744,502L752,556L728,556C716,622 640,690 540,690C440,690 364,622 352,556L328,556L336,502L314,500L330,446L312,440L324,392C330,326 358,284 368,232C386,150 452,102 540,104Z';
+ const H=shaded(hd,C.fur,soft('M690,180C760,300 800,560 640,720L820,720L820,180Z',C.furD,.9,18)+soft('M452,176C480,134 560,122 604,150C560,160 490,190 470,250Z',C.furL,.9,9)+L('M540,128C536,160 538,190 540,214',6,C.furD)+L('M508,142C500,168 498,190 500,206',5,C.furD)+L('M572,142C580,168 582,190 580,206',5,C.furD)+both(P('M752,392L768,440L750,446L766,500L744,502L752,556L728,556L700,600C700,540 712,470 694,410Z',C.sil,0)+L('M716,440L722,476M718,500L720,532',5,C.silD)));
+ const face=sym([540,300],[[590,262,684,276,694,352],[700,398,676,424,672,448],[716,490,712,606,634,646],[604,662,572,666,540,666]]);
+ const F=shaded(face,C.skin,soft('M640,300C740,420 740,640 600,690L760,690L760,300Z',C.skinD,.9,18)+soft('M400,440C390,500 400,560 420,590C424,540 424,490 440,450Z',C.skinL,.8,9)+both(soft('M560,392C600,366 680,370 690,420C680,452 600,456 560,430Z',C.ink,.6,9)));
+ const eye=s=>{const x=X+s*70,y=408,k=s<0?0:1,c='c'+id++;const e=`M${x-37},${y+3}C${x-26},${y-25} ${x+26},${y-25} ${x+37},${y+3}C${x+24},${y+25} ${x-24},${y+25} ${x-37},${y+3}Z`;const T=`translate(${x} ${y+4}) scale(1.24) translate(${-x} ${-y})`;return`<g transform="${T}"><clipPath id="${c}"><path d="${e}"/></clipPath>${P(e,'#fbfaf4',0)}<g clip-path="url(#${c})"><circle cx="${x+look[0]}" cy="${y+look[1]}" r="17" fill="#8a4d1c"/><circle cx="${x+look[0]}" cy="${y+look[1]}" r="9.5" fill="${C.ink}"/><circle cx="${x+look[0]-6}" cy="${y+look[1]-1}" r="4" fill="#fff"/><rect x="${x-45}" y="${y-40}" width="90" height="${22+lid[k]*34}" fill="${C.skinD}"/><path d="M${x-45},${y-18+lid[k]*34}H${x+45}" stroke="${C.ink}" stroke-width="8"/></g>${P(e,'none',7)}</g>`+L(`M${x-28*s*-1-0},${y+45}q${-22*s},8 ${-46*s},0`,5,C.skinD)};
+ const br='M546,392C552,352 596,330 650,334C690,338 714,362 708,392C704,408 686,404 664,396C622,382 584,388 558,406C548,410 545,402 546,392Z';
+ const brows=[-1,1].map(s=>`<g transform="translate(0 ${brow[s<0?0:1]}) ${s<0?`translate(${2*X} 0) scale(-1 1)`:''}">${shaded(br,C.furD,soft('M560,372C590,340 660,334 700,366C660,352 600,356 566,384Z',C.furL,.9,4))}</g>`).join('');
+ const muz=sym([540,474],[[620,466,690,520,684,586],[676,640,606,660,540,660]]);
+ const M=shaded(muz,C.muz,soft('M640,500C720,560 660,660 540,672L720,680Z',C.skinD,.8,18)+soft('M414,560C420,520 450,500 478,498C450,524 436,560 436,590Z',C.skinL,1,9)+soft('M480,622C510,612 570,612 600,622C580,640 500,640 480,622Z',C.skinL,.8,4));
+ const nose=shaded(sym([540,436],[[566,430,580,452,590,470],[624,476,634,516,604,528],[580,536,562,520,540,524]]),C.skinD,soft('M500,470C520,440 560,440 576,466C550,456 524,458 504,480Z',C.skinL,.8,4)+both(`<ellipse cx="578" cy="503" rx="19" ry="13" transform="rotate(14 578 503)" fill="${C.ink}"/>`),9);
+ const mouth=L('M452,602C476,578 510,572 540,573C574,573 606,568 630,584',10)+L('M444,592C446,602 452,610 460,612',8)+L('M638,574C638,586 634,594 626,598',8)+L('M508,612C528,618 556,618 574,611',6,C.skinD)+both(L('M668,470C692,490 700,520 698,548',5,C.skinD)+`<circle cx="636" cy="540" r="4" fill="${C.skinD}"/><circle cx="652" cy="556" r="4" fill="${C.skinD}"/><circle cx="632" cy="562" r="4" fill="${C.skinD}"/>`);
+ return ear+H+F+[-1,1].map(eye).join('')+M+nose+mouth+brows};
+
+const torso=()=>{
+ const body='M540,560C630,566 690,590 742,632C800,612 900,630 962,706L948,722L996,764L982,780L1024,840L1008,850L1050,960L1060,1120L20,1120L30,960L72,850L56,840L98,780L84,764L132,722L118,706C180,630 280,612 338,632C390,590 450,566 540,560Z';
+ const B=shaded(body,C.fur,both(P('M690,600C740,632 800,622 860,640C920,662 970,720 1012,800L980,800L988,840L944,822L940,862L900,820C870,760 800,720 716,712Z',C.sil,8)+soft('M760,650C830,646 900,680 940,740C880,700 820,684 756,684Z',C.silL,.95,9)+L('M850,722L872,752M902,752L920,784M806,700L826,722',6,C.silD)+L('M846,1100C826,1010 836,930 880,872',10))+soft('M900,860C1000,900 1060,1000 1060,1120L820,1120Z',C.furD,.9,18)+soft('M120,880C160,840 200,850 220,880C170,900 140,960 130,1020Z',C.furL,.8,9));
+ const chest=sym([540,640],[[640,650,730,700,800,790],[846,860,850,960,820,1010],[800,1060,800,1090,800,1120]]);
+ const K=shaded(chest,C.skin,both(soft('M556,956C640,1010 760,1000 836,930L840,1130L556,1130Z',C.skinD,.85,18))+soft('M330,800C400,760 480,780 510,830C440,810 380,830 330,890Z',C.skinL,.75,18)+soft('M590,820C640,776 720,790 760,840C700,820 640,830 596,870Z',C.skinL,.55,18)+soft('M400,600C480,730 600,730 690,600L690,740C620,800 460,800 390,740Z',C.ink,.42,18)+L('M540,836C534,890 538,930 540,966',9)+both(L('M546,968C620,1012 740,1010 806,940',9)));
+ const vest='M428,640C414,760 430,930 540,968C650,930 666,760 652,640L716,664C728,780 742,900 836,990L852,1120L228,1120L244,990C338,900 352,780 364,664Z';
+ const V=shaded(vest,C.vest,both(soft('M700,660C716,800 750,920 850,1010L850,1130L720,1130C740,1020 690,860 684,660Z',C.vestD,.7,9)+L('M652,700C652,800 620,920 546,952',5,C.vestD,'transform="translate(13 12)"'))+soft('M396,680C390,800 360,900 300,980L330,990C400,910 420,800 420,690Z',C.vestL,.9,9)+both(L('M640,1120C650,1080 680,1050 716,1030',7,C.vestD)));
+ return B+K+V};
+
+const chain=()=>{const f=u=>[X+u*150,846-168*Math.pow(Math.abs(u),2.1)],pt=[];let last=null,acc=0;for(let i=0;i<=2000;i++){const p=f(i/1000-1);if(last)acc+=Math.hypot(p[0]-last[0],p[1]-last[1]);pt.push([...p,acc]);last=p}const n=16;let s='';for(let i=0;i<n;i++){const k=Math.min(1998,Math.max(1,pt.findIndex(p=>p[2]>=acc*i/(n-1)-.001))),a=Math.atan2(pt[k+1][1]-pt[k-1][1],pt[k+1][0]-pt[k-1][0])*57.3,o=i%2;s+=`<g transform="translate(${pt[k][0].toFixed(1)} ${pt[k][1].toFixed(1)}) rotate(${a.toFixed(1)})"><ellipse rx="18" ry="${o?7:12}" fill="none" stroke="${C.ink}" stroke-width="19"/><ellipse rx="18" ry="${o?7:12}" fill="none" stroke="${o?C.gold:C.goldD}" stroke-width="10"/><path d="M-13,${o?-7:-10}Q0,${o?-10:-15} 11,${o?-7:-11}" stroke="${C.goldL}" stroke-width="3.5" fill="none" stroke-linecap="round"/></g>`}return s};
+const bust=o=>torso()+chain()+head(o);
+module.exports={C,defs,head,torso,chain,bust};
