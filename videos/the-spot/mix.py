@@ -96,9 +96,9 @@ def claps(a,b,lv,k=26):
     for q in np.arange(a,b,1/k):put(noise(.02,lv-rng.uniform(0,9),160,3),q+rng.uniform(0,.03),fo=.008)
 def chord(at,lv,notes=(48,55,60,63,66)):# the inside of a piano that has just been dropped
     for i,n in enumerate(notes):bell(m(n),at+i*.006,lv-i*.6,1.5,2.0)
-def pianodrop(at,k=1):
+def pianodrop(at,k=0):
     n=int(.42*SR);u=np.arange(n)/SR;f=np.interp(u/.42,[0,1],[1500,320]);put(np.stack([np.sin(2*np.pi*np.cumsum(f)/SR)*np.minimum(1,u/.04)]*2,1).astype('f')*db(-25),at-.44,fo=.03)
-    thud(at,-4);rumble(at,1.1,-11);clank(at,-12,.6);chord(at+.01,-11);chord(at+.03,-14,(37,38,42,49,73,78,85));put(noise(.18,-10,20,3),at,fo=.05);clank(at+.16,-22,.3)
+    thud(at,-11+k);rumble(at,1.1,-23+k);clank(at,-19+k,.6);chord(at+.01,-20+k);chord(at+.03,-22+k,(37,38,42,49,73,78,85));put(noise(.18,-19+k,20,3),at,fo=.05);clank(at+.16,-22,.3)
 def heave(at,d=.42,a=-27,lo=95,hi=135):grunt(at,d,a,lo,hi);stretch(at,d*.9,a-3,150,260)
 # the plan
 for k in range(4):put(tone(180,110,.05,-25,24),.12+k*.285,fo=.02)
@@ -154,7 +154,7 @@ for k in range(2):
     for q in range(3):put(tone(4200,4300,.045,-34,14),E_(34)-.1+k*.32+q*.055,fo=.01)
 for k in range(5):beat(S_(35)-.05+k*.4,-17+k*.6)
 clank(S_(36)+.12,-15,.35);stretch(S_(36)+.35,.35,-27,300,230)
-pianodrop(p2)
+pianodrop(p2,-6)
 for k in range(2):grunt(S_(38)-.05+k*.62,.5,-23,120,170)
 for k in range(7):put(tone(170,110,.045,-25,24),S_(38)+k*.16,fo=.02)
 put(tone(1000,996,2.6,-40,.6),S_(39)-.1,fo=.5);put(noise(.05,-27,40,10),S_(39)+1.35,fo=.02)
