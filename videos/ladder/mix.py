@@ -20,7 +20,7 @@ t=np.arange(N)/SR
 wd=lambda p,s:next(w['s'] for w in W if w['p']==p and s in w['w'].lower())
 S_=lambda i:P[i]['s'];E_=lambda i:P[i]['e']
 def auto(pts):return np.interp(t,[a for a,_ in pts],[b for _,b in pts])
-FW=[];F=E_(39)+.12
+FW=[];F=E_(40)+.12
 g=auto([(0,.9),(S_(2),.6),(E_(3),.6),(S_(4)-.03,0),(E_(4),0),(S_(5),.8),(S_(6),.35),(E_(7),.35),(S_(8),.8),(E_(14),1),(S_(16),.3),(E_(16),.3),(S_(17),1.1),(E_(17),1),(S_(19),.5),(E_(20),.5),(S_(21),.9),(E_(23),1),(S_(25),.5),(S_(26)-.04,0),(E_(27),0),(S_(28),1),(E_(32),1),(E_(33),1),(S_(34)-.05,0),(E_(36),0),(S_(37),.35),(S_(39),.3),(S_(40),0),(F,0),(F+.08,1.2),(62.4,1.2),(63,.5)])
 env=np.convolve(np.abs(vo[:,0]),np.ones(4410)/4410,'same');duck=1-.72*np.clip(env/.05,0,1);duck=np.convolve(duck,np.ones(6615)/6615,'same')
 out=vo+mus*(g*duck)[:,None]*db(-2.5)
