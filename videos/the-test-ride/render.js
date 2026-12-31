@@ -1,0 +1,9 @@
+// node render.js stills <n,n,...|every:K> outDir   |  node render.js video from to out.mp4
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path'),{spawn}=require('child_process');
+(async()=>{const srv=http.createServer((q,s)=>{const p=path.join(__dirname,q.url.split('?')[0]);try{const d=fs.readFileSync(p);s.setHeader('content-type',{'.js':'text/javascript','.html':'text/html','.json':'application/json'}[path.extname(p)]||'application/octet-stream');s.end(d)}catch{s.statusCode=404;s.end()}}).listen(0);
+const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:{width:1080,height:1920}});p.on('console',m=>{if(!/GL Driver|GPU stall/.test(m.text()))console.log(m.text())});p.on('pageerror',e=>{console.log('ERR',e.stack);process.exit(1)});
+await p.goto(`http://localhost:${srv.address().port}/index.html`);await p.waitForFunction('window.ready',{timeout:20000});const[,,mode,a,c,o]=process.argv;const get=async(n,q)=>Buffer.from((await p.evaluate(([n,q])=>window.frame(n,q),[n,q])).split(',')[1],'base64');
+if(mode==='stills'){fs.mkdirSync(c,{recursive:true});for(const n of a.split(',').map(Number))fs.writeFileSync(`${c}/${String(n).padStart(4,'0')}.jpg`,await get(n,.85))}
+else if(mode==='info'){console.log(JSON.stringify(await p.evaluate('({s:shotStarts,c:caps.map(c=>[c.x,+c.s.toFixed(2),+c.end.toFixed(2)])})')))}
+else{const ff=spawn('ffmpeg',['-v','error','-y','-f','image2pipe','-c:v','mjpeg','-r','30','-i','-','-c:v','libx264','-preset','medium','-crf','15','-pix_fmt','yuv420p','-r','30',o]);ff.stderr.pipe(process.stderr);for(let n=+a;n<+c;n++){if(!ff.stdin.write(await get(n,.96)))await new Promise(r=>ff.stdin.once('drain',r))}ff.stdin.end();await new Promise(r=>ff.on('close',r))}
+await b.close();srv.close()})()
