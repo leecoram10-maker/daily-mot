@@ -52,8 +52,8 @@ def counter(y=-1.5, z=2.5):
     wd = mat((104,58,32),.5,0,.2,3); box((0,y,z/2),(9,1.3,z),wd); [box((x*1.5,y-.67,z/2),(1.2,.05,z*.7),mat((150,90,50),.45,0,.2,4)) for x in range(-3,4)]; box((0,y,z+.06),(9.2,1.6,.16),mat((170,100,55),.25,0,.1,4)); torus_ = cyl((-4.5,y-.85,.5),(4.5,y-.85,.5),.07,GOLD())
 def pumps(x=1.55, y=-1.4, z=2.64):
     for i, c in enumerate(((200,30,40),(30,120,70),(30,60,150))): cyl((x+i*.42,y,z),(x+i*.42,y,z+.4),.1,GOLD()); cyl((x+i*.42,y,z+.4),(x+i*.42,y,z+1.15),.09,mat(c,.25),None,.13)
-def pubfront(night=True):
-    world((40,50,100) if night else (125,205,250), .95 if night else 1); (sun((40,0,-30),1.3,(.65,.75,1)) if night else sun((48,0,-32),3,(1,.95,.85))); light((-4,-12,6),(0,0,3),1500,5,(1,.92,.8)); light((0,1,6.4),(0,-1,0),300,2.5,(1,.75,.4))
+def pubfront(night=True, lamp=True):
+    world((40,50,100) if night else (125,205,250), .95 if night else 1); (sun((40,0,-30),1.3,(.65,.75,1)) if night else sun((48,0,-32),3,(1,.95,.85))); light((-4,-12,6),(0,0,3),1500,5,(1,.92,.8)); light((0,1,6.4),(0,-1,0),300 if lamp else 0,2.5,(1,.75,.4))
     box((0,6,-.1),(60,40,.2),mat((84,88,98),.85,0,.4,18),bev=0); box((0,3.0,.07),(60,3,.2),mat((150,150,155),.9)); box((0,5,5),(26,.5,12),brick((150,66,48),(128,54,40)),bev=0); gr = mat((20,80,60),.5); box((0,4.7,2.4),(9.4,.3,4.8),gr)
     w = mat((255,205,110),.3,emit=1.3)
     for q in (-1,1): box((q*2.75,4.5,2.9),(2.2,.12,2.4),mat((240,225,190),.5)); box((q*2.75,4.45,2.9),(1.9,.12,2.1),w); [box((q*2.75+k*.48,4.38,2.9),(.07,.08,2.1),mat((240,225,190),.5),bev=0) for k in (-1,0,1)]
@@ -111,7 +111,7 @@ def nine():
     pub(False); cam = camera(); y = Drunk(); G = empty((.75,.4,0)); red = mat((190,20,40),.3); box((0,0,1.2),(2.3,1.4,2.4),red,G,bev=.1); box((0,.1,3.9),(2.3,1.2,3.0),red,G,bev=.1); box((0,-.6,2.5),(2.3,.9,.3),mat((255,200,40),.25,.6),G,rot=(rad(18),0,0))
     im = Image.new('RGB',(600,420),(20,20,40)); d = ImageDraw.Draw(im); F = ImageFont.truetype(LIL,210)
     for i in range(3): d.rounded_rectangle((20+i*193,60,196+i*193,360),20,fill=(255,250,235)); d.text((108+i*193,214),'7' if i<2 else '£',font=F,fill=(210,20,40) if i<2 else (20,140,60),anchor='mm')
-    pic(im,1.95,1.3,(0,-.56,3.5),parent=G,emit=.9); tp = sign(['MEGA','MUMMY'],2.1,1.15,(0,-.56,4.8),(255,200,30),(190,20,40),parent=G,emit=.8); lam = [mat((255,220,60),.3,emit=.01+i*.001) for i in (1,2)]; [ball((q*1.08,-.55,3.0+i*.42),.1,lam[i%2],G,seg=12) for q in (-1,1) for i in range(6)]; [cyl((x,-.95,2.66),(x,-.98,2.74),.14,mat(c,.3,emit=.5),G) for x,c in ((-.6,(40,200,90)),(0,(255,80,40)),(.6,(60,120,255)))]; gl = light((.4,-1.6,3.6),(-.8,-.6,4),14,1,(1,.7,.4)); box((-1.5,-2.9,.9),(3.2,1.3,1.9),mat((104,58,32),.5,0,.2,3)); ps = [pint((-2.75+.42*(i%5)+.2*(i//5),-2.75-.35*(i//5)+.3,1.86),False,.72) for i in range(9)]
+    pic(im,1.95,1.3,(0,-.56,3.5),parent=G,emit=.9); tp = sign(['MEGA','MUMMY'],2.1,1.15,(0,-.56,4.8),(255,200,30),(190,20,40),parent=G,emit=.8); lam = [mat((255,220,60),.3,emit=.01+i*.001) for i in (1,2)]; [ball((q*1.08,-.55,3.0+i*.42),.1,lam[i%2],G,seg=12) for q in (-1,1) for i in range(6)]; [cyl((x,-.95,2.66),(x,-.98,2.74),.14,mat(c,.3,emit=.5),G) for x,c in ((-.6,(40,200,90)),(0,(255,80,40)),(.6,(60,120,255)))]; gl = light((.4,-2.6,3.4),(-.8,-.6,4),5,2,(1,.75,.5)); box((-1.5,-2.9,.9),(3.2,1.3,1.9),mat((104,58,32),.5,0,.2,3)); ps = [pint((-2.75+.42*(i%5)+.2*(i//5),-2.75-.35*(i//5)+.3,1.86),False,.72) for i in range(9)]
     def f(t, T):
         w = sin(t*3); k = sm((t-1.1)/.35); e = env(T); kiss = (t > 3.0)*abs(sin((t-3.0)*6))
         y.pose(loc=(lerp(-1.5,-.72,k),-.35,0), rot=(0,lerp(6*w,11+2*w,k),lerp(0,-10,k)), head=(0,lerp(8*w,16,k),lerp(10,16,k)), L=(lerp(-1.2,.3,k),lerp(-.5,-1.35,k),lerp(.4,1.0,k)), R=(lerp(1.2,1.75,k),-.9,lerp(.9,1.75,k)), pl=(-1,-.5,-.6), pr=(1,-.5,-.4), lids=(lerp(.2,-1,k),lerp(.4,-1,k)), cross=12*(1-k), brow=(.8,.8), tilt=(-.8,-.8), mouth='smile', amt=.8*e*(t<3.1) if kiss < .2 else .25)
@@ -156,7 +156,7 @@ def cowm():
     L_ = [empty((q*.7,y_,1.6),G) for y_ in (-.6,1.7) for q in (-1,1)]; [(cyl((0,0,.1),(0,0,-1.35),.3,w,l,.24),cyl((0,0,-1.3),(0,0,-1.6),.27,k,l)) for l in L_]
     H = empty((0,-1.9,3.5),G); ball((0,.0,.15),(.8,.72,.85),w,H); ball((.42,-.1,.35),(.42,.55,.5),k,H); ball((0,-.42,-.45),(.72,.58,.5),pk,H); [ball((q*.25,-.95,-.4),(.1,.06,.14),mat((120,50,60)),H,seg=12) for q in (-1,1)]; [ball((q*1.0,.1,.4),(.48,.14,.24),w if q<0 else k,H,(0,rad(q*18),0)) for q in (-1,1)]; [tube([(q*.4,.1,.85),(q*.65,.1,1.1),(q*.6,.0,1.4)],[.14,.11,.03],mat((235,220,180),.4),H) for q in (-1,1)]; ey = Eyes(H,[(q*.33,-.6,.3) for q in (-1,1)],.26,mat((200,190,185),.6),(60,40,25),(30,26,26)); cyl((-.1,-.2,-1.0),(.1,-.2,-1.0),.05,k,H); torus((0,.15,-.75),.62,.07,mat((170,40,40),.6),H,(rad(25),0,0)); cyl((0,-.5,-1.35),(0,-.5,-1.0),.26,GOLD(),H,.14); tube([(-.3,-.95,-.68),(0,-1.02,-.74),(.3,-.95,-.68)],.03,mat((120,50,60)),H); tl = tube([(0,2.4,.4),(.5,2.7,.2),(.7,2.7,-.6)],[.09,.07,.12],k,B); return G, H, L_, ey, B
 def cow():
-    pubfront(); cam = camera(); G, H, L_, ey, B = cowm(); y = Drunk(legs=True); c = Cop1(); p = pint(s=1.15); bl = [light((q*4,-3,6),(0,0,3),0,2,(.25,.45,1)) for q in (-1,1)]
+    pubfront(lamp=False); cam = camera(); G, H, L_, ey, B = cowm(); y = Drunk(legs=True); c = Cop1(); p = pint(s=1.15); bl = [light((q*4,-3,6),(0,0,3),0,2,(.25,.45,1)) for q in (-1,1)]
     def f(t, T):
         w = sin(t*5); wk = sm(t/.9); G.location = (-.15,lerp(3.0,-.2,wk),0); G.rotation_euler = (0,0,rad(18)); [setattr(l,'rotation_euler',(rad(18*sin(t*9+i*pi/2*3)*(1-sm((t-.8)/.2))),0,0)) for i, l in enumerate(L_)]; H.rotation_euler = (rad(4*sin(t*4)),rad(5*w),rad(-16*sm((t-1.5)/.2))); ey.set((.9*sm((t-1.5)/.2),0),(.75*blink(t,1.4),)*2,(.3,.9),(-.3,-.3))
         y.pose(loc=(-.35,lerp(3.3,.1,wk)+.35,2.15+.05*abs(w)), rot=(0,7*w,16), head=(0,-12*w,0), L=(-1.5,-.5,2.0+.1*w), R=(.7,-1.1,.55), legs=(0,0), cross=16, lids=(.1,.4), brow=(.4,1), mouth='smile', amt=1); y.leg[0].rotation_euler = (rad(20),rad(62),0); y.leg[1].rotation_euler = (rad(20),rad(-62),0); p.location = handpos(y,0,(0,-.15,-.1)); p.rotation_euler = (0,.25*w,0)
@@ -175,7 +175,7 @@ def argue():
     def f(t, T):
         a = back((t-.1)/.25) if t > .1 else 0; b = back((t-1.75)/.25) if t > 1.75 else 0; s_ = sm((t-1.75)/.2); w = sin(t*4); z = math.exp(-max(0,t-2.9)*3) if t > 2.9 else 0
         m.pose(loc=(lerp(-4.8,-2.1,a),-.35,0), rot=(0,0,26), R=(1.25,-1.15,1.45), L=(-1,-.5,.3), look=(.7,0), lids=(.1,.4), brow=(0,.8), mouth='smile', amt=.5*env(T)*(t<1.7)); p.location = handpos(m,1,(.1,-.15,-.05))
-        c.pose(loc=(lerp(4.8,2.1,b),-.35,0), rot=(0,0,-26), L=(-1.25,-1.15,1.35), R=(1,-.5,.3), look=(-.7,0), lids=(.1,.1), tilt=(.9,.9), mouth='frown'); tk.location = handpos(c,0,(-.05,-.25,.2)); tk.rotation_euler = (0,rad(5*sin(t*9)),0)
+        c.pose(loc=(lerp(4.8,2.1,b),-.35,0), rot=(0,0,-26), L=(-1.25,-1.15,1.35), R=(1,-.5,.3), look=(-.7,0), lids=(.1,.1), tilt=(.9,.9), mouth='frown'); tk.location = handpos(c,0,(-.1,-.5,.15)); tk.rotation_euler = (0,rad(5*sin(t*9)),0)
         y.pose(loc=(0,.7,0), rot=(0,3*w,0), head=(-4*s_*(t>2.9),4*w,lerp(-24,24,s_) if t < 2.9 else 0), L=(lerp(-1.2,-1.45,s_),-1.0,lerp(1.5,1.7,s_)), R=(1.45,-.9,lerp(.6,1.7,s_)), look=(lerp(-.8,.8,s_) if t < 2.9 else 0,0), lids=(.5,.7) if t < 1.75 else (1,1), cross=6*(1-s_), brow=(.5+.7*s_,)*2, tilt=(-.3,-.3) if s_<.5 else (-1,-1), mouth='smile' if s_ < .5 else 'flat', amt=.5*a*(1-s_)+s_*(.3+.9*env(T))); cam((0,-14.0+1.0*sm(t/3.5),4.3),(0,0,3.85),50)
     return f
 def end():
