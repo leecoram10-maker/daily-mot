@@ -44,7 +44,7 @@ def deny():
         k = sm(t/2.9); cam((-.5+1.0*k,-9.2+.7*k,4.5),(0,0,3.95),50)
     return f
 def zip():
-    garden(); cam = camera(); c1, c2, y = Cop1(), Cop2(), YouTub(); cf = empty(); cuffs = [torus((q*.34,0,0),.26,.06,mat((210,215,225),.15,1),cf) for q in (-1,1)]; cyl((-.12,0,0),(.12,0,0),.05,mat((210,215,225),.15,1),cf); cyl((0,1.2,0),(0,0,0),.07,mat((28,30,44),.8),cf); hand = ball((0,1.0,0),.3,mat((240,190,160)),cf)
+    garden(); cam = camera(); c1, c2, y = Cop1(), Cop2(), YouTub(); cf = empty(); cuffs = [torus((q*.34,0,0),.26,.06,mat((210,215,225),.15,1),cf) for q in (-1,1)]; cyl((-.12,0,0),(.12,0,0),.05,mat((210,215,225),.15,1),cf);
     zb = [box((x*.1,-.95,-.54-.0*x),(.055,.05,.14),mat((215,218,225),.2,1),y.head,(0,0,0),.01) for x in range(-4,5)]
     zs = box((0,0,0),(.13,.12,.24),mat((255,200,40),.2,1),y.head,bev=.03)
     def f(t, T):
