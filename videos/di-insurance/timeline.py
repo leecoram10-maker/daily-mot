@@ -17,7 +17,7 @@ for i,(g,tx,w) in enumerate(Q):# true edges of each phrase from the loudness of 
     if i+1<len(Q):k=min(k,int((Q[i+1][2][0]+.05)*100))
     e0=k
     P.append((s0/100,e0/100+.02,g,tx))
-for i,(b,e) in {}.items():# quiet first or last sounds the loudness test misses
+for i,(b,e) in {21:(30.66,31.28),22:(None,33.16),29:(None,44.5),39:(None,61.67),40:(None,62.72)}.items():# quiet first or last sounds the loudness test misses
     p=P[i];P[i]=(b or p[0],e or p[1],*p[2:])
 for p in P: print('%.2f %.2f %s'%(p[0],p[1],p[3]))
 TX=[p[3] for p in P]; P=[p[:3] for p in P]
