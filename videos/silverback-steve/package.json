@@ -1,0 +1,10 @@
+{
+  "name": "silverback-steve",
+  "private": true,
+  "description": "Silverback Steve: the 2D profile picture and the 3D character",
+  "scripts": {
+    "bundle": "esbuild portrait.js --bundle --outfile=portrait.bundle.js"
+  },
+  "dependencies": { "three": "0.188.0" },
+  "devDependencies": { "esbuild": "0.28.2", "playwright": "*" }
+}
