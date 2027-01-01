@@ -210,7 +210,7 @@ def lights():
     wg = [ball((0,0,-50),(.34,.2,.2),mat((40,90,255),.2,emit=3),ps[5][1].head)]; wg[0].location = (0,0,1.85); bl = light((1.75,4,6.5),(1.75,10,6),0,2,(.2,.4,1)); pn_ = pin(); sh = sun((40,0,-30),.9,(.7,.78,1))
     def f(t, T):
         for i,(p,q,x,z,t0) in enumerate(ps):
-            o = T > t0; u = T-t0; p.hide_render = not o; k = back(u/.25) if o else 0; w = sin(t*11+i*2); q.pose(loc=(x,9.0,z-3.0+lerp(-60,0,o)+lerp(-2.0,0,k)*o),head=(0,4*w,0),L=(-1.0,-1.0,1.9+.3*w),R=(1.0,-1.0,1.9-.3*w),look=(0,-.3) if i < 5 else (0,-.1),lids=(.2,.2),brow=(-.2,-.2),tilt=(1,1),mouth='frown',amt=(.35+.55*abs(sin(t*9+i))) if i < 5 and T < 25.2 else 0)
+            o = T > t0; u = T-t0; p.hide_render = not o; k = back(u/.25) if o else 0; w = sin(t*11+i*2); q.pose(loc=(x,9.0,z-3.0+lerp(-60,0,o)+lerp(-.28,0,k)*o),head=(0,4*w,0),L=(-1.0,-1.0,1.9+.3*w),R=(1.0,-1.0,1.9-.3*w),look=(0,-.3) if i < 5 else (0,-.1),lids=(.2,.2),brow=(-.2,-.2),tilt=(1,1),mouth='frown',amt=(.35+.55*abs(sin(t*9+i))) if i < 5 and T < 25.2 else 0)
             if i < 5 and T > 25.35: q.head.rotation_euler = (0,0,rad((16,-16,26,-16,16)[i])); q.eyes.set(((.8,-.2,1,0,.8)[i],(-.6,-.9,0,.9,.5)[i]),(1,1),(.8,.8),(-1,-1))
         hold(pn_,ps[0][1],1,(0,-.1,.3),(0,20*sin(t*11),0)); pn_.scale = (.8,)*3; b = T > 25.28; bl.data.energy = 900*b*max(0,sin(t*13)); wg[0].scale = (.34,.2,.2) if sin(t*13) > 0 else (.24,.14,.14); z_ = sm((T-25.3)/.7); cam((0,lerp(-9.6,-7.0,z_)+.3*sm(t),5.3),(lerp(0,.35,z_),10,lerp(5.4,5.7,z_)),50)
     return f
