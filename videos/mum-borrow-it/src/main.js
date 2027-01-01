@@ -780,7 +780,8 @@ const COOL={lid:.3,eye:1.1,brow:[.5,-.3],m:{w:.12,h:.03,c:1,t:1}};
 const WILD=(l)=>({lid:0,eye:1.25,brow:[1,.2],m:{w:.14,h:.05+.02*Math.sin(l*20),c:1,t:1}});
 // one wheel up, going at speed
 const MW=(t,l,o={})=>{STR(t*(o.v??24));HAT();MIRS();RD(mumQ,o.X||0,.35,{sp:t*40,wh:(o.wh??.55)+.04*Math.sin(l*7),y:JB(t),g:{...COOL,head:[.1,-.85,.04*Math.sin(l*9)],...o.g}});PUFF(-1.05+(o.X||0),.12,.35,l,1)};
-const YOUT=(t,l,n=10)=>{for(let i=0;i<n;i++){const r=i<3?0:i<6?1:2,c=i<3?i-1:i<6?i-4:i-7.5;RG(YB[i],YT[i],-.55-r*.75+c*.95,-.75-r*1.15-c*.25,-.95,{sp:t*30,y:.014*Math.sin(t*40+i),g:{cap:i%3===1,...KEEN,m:{w:.13,h:.045+.02*Math.sin(l*19+i),c:1,t:1},head:[0,-.35,0]}})}};
+const YP=[[-1.45,-.1],[-.4,0],[-1.75,-1.15],[-.75,-1.1],[.25,-1.1],[1.25,-1.15],[-1.3,-2.25],[-.3,-2.25],[.7,-2.25],[1.65,-2.25]];
+const YOUT=(t,l,n=10)=>{for(let i=0;i<n;i++){RG(YB[i],YT[i],YP[i][0],YP[i][1],-1.2,{sp:t*30,y:.014*Math.sin(t*40+i),g:{cap:i%3===1,...KEEN,m:{w:.13,h:.045+.02*Math.sin(l*19+i),c:1,t:1},head:[0,-.35,0]}})}};
 const COP=(X,Z,yaw,o={})=>stand(cpo,X,Z,yaw,{stache:true,...HL(cpo),...o});
 // one street, one policeman, and her: x0 to x1
 const PAST=(t,q)=>{const X=-2.6+2.2*q;STR(0);HAT();MIRS();at_(pcar,[-1.15,0,-1.25],[0,0,0],.92);LIT(t);const a=clamp((X-1.1)/2.2,-1,1);COP(1.15,-.55,.05,{...DRC,eye:1.35,head:[0,a,0],look:[a*.8,0],m:{...GAPE,h:X>-.8?.09:.02},...(X>.4?{hL:{b:[.3,.45,.25],pole:[1,-.4,0],dir:[.1,1,.1]},hR:{b:[-.3,.45,.25],pole:[-1,-.4,0],dir:[-.1,1,.1]}}:{})});RD(mumQ,X,.75,{sp:X*3,wh:.6+.03*Math.sin(q*7),y:JB(q),g:{...COOL,head:[.1,-.85,0]}});PUFF(X-1.05,.12,.75,q+9,.9);shot([X-.28,1.62,6.6],[X-.28,1.2,0],42)};
@@ -817,7 +818,7 @@ at(A_(22)-.05,(t,l)=>{STR(t*26);MIRS();HAT();BUS(t,-1.0+.25*Math.sin(l*5),()=>({
 at(A_(23)-.05,(t,l)=>{STR(t*26);MIRS();HAT();BUS(t,-1.5-1.9*l,(i,g)=>({...LAUGH(l+i*.2),eye:1.25,lid:0,look:[.6,0],hR:{b:[-.28,g.o.torso+.25+.06*Math.sin(l*16+i),.2],pole:[-1,0,0],dir:[0,1,.2]}}));RD(mumQ,.45+.2*l,.75,{sp:t*40,y:JB(t),wh:.25*ss(.3,.7,l),g:{...SMUG,head:[.05,-1.2,0],hL:{b:[.4,.5,-.05],pole:[1,-.2,0],dir:[.5*Math.sin(l*15),1,0]}}});shot([.1,1.65,7.1-.3*l],[.0,1.25,0],42,{shake:.015})});
 // the following
 at(A_(24)-.05,(t,l)=>{DUO(QMV,t,l,{...OHNO(l,1),look:[-.8,.1],head:[0,-.35,0]});tag('VIDEO 3',t,A_(24),{y:255,fs:130,bg:'#16202c'})});
-at(A_(25)-.05,(t,l)=>{STR(t*22);MIRS();YOUT(t,l);MG(.75,1.1,-.95,{sp:t*30,y:JB(t),g:{...COOL,head:[0,-.35,0]}});shot([.15,2.25,9.3-.6*l],[-.25,1.15,-.6],42,{shake:.01});tag('10 YOUT\'',t,w_(25,/ten/i)-.02,{y:255,fs:150,bg:'#16202c'})});
+at(A_(25)-.05,(t,l)=>{STR(t*22);MIRS();YOUT(t,l);MG(.8,1.15,-1.15,{sp:t*30,y:JB(t),g:{...COOL,head:[0,-.35,0]}});shot([0,4.3,10.2-.4*l],[0,.95,-.6],42,{shake:.01});tag('10 YOUT\'',t,w_(25,/ten/i)-.02,{y:255,fs:150,bg:'#16202c'})});
 at(A_(26)-.05,(t,l)=>{STR(t*22);MIRS();const P3=[[-.85,.1],[-.1,-.35],[.65,.05]];for(let i=0;i<3;i++)RG(YB[i],YT[i],P3[i][0],P3[i][1],-1.15,{sp:t*30,y:.012*Math.sin(t*40+i),g:{cap:i===1,...KEEN,m:{w:.13,h:.04+.05*env(t),c:1,t:1},head:[-.05,-.3,0],hL:{b:[.34,YT[i].o.torso+.32+.05*Math.sin(l*14+i),.12],pole:[1,0,0],dir:[0,1,0]}}});shot([-.05,1.75,6.0-.25*l],[-.05,1.38,0],42,{shake:.01});tag('BIG SANDRA',t,w_(26,/big/i)-.05,{y:255,fs:125,bg:'#e0559b'})});
 at(A_(27)-.05,(t,l)=>{INT();const f=t>w_(27,/marg/i)-.05;YOU(0,.4,0,{...MAD(t,27),flush:f?1:.5,eye:1.35,head:[-.08,0,.04*Math.sin(l*30)],hL:{b:[.36,.55,.22],pole:[1,-.4,0],dir:[.2,1,.2]},hR:{b:[-.36,.55,.22],pole:[-1,-.4,0],dir:[-.2,1,.2]}});CL(me,0,f?1.5:1.9);if(f)tag('MARGARET!',t,w_(27,/marg/i)-.05,{y:255,fs:130})});
 // the law
