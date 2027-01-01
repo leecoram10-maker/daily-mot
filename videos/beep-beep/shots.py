@@ -79,7 +79,7 @@ def rollers(p, c=(255,110,170)):
     for x,z,y in ((-.55,.86,-.42),(0,1.02,-.42),(.55,.86,-.42),(-.3,1.12,.0),(.32,1.12,.0),(-.92,.5,-.25),(.92,.5,-.25)): cyl((x-.22,y,z),(x+.22,y,z),.19,a,p.head,bev=.04); cyl((x-.25,y,z),(x-.21,y,z),.2,b,p.head); cyl((x+.21,y,z),(x+.25,y,z),.2,b,p.head)
 NITE = {**GRAN,'top':(150,200,250),'bottom':(150,200,250)}
 def Gran(**k):
-    g = Person(**{**NITE,**k}); rollers(g); cyl((0,0,-1.0),(0,0,.7),.98,mat((150,200,250),.85),g.chest,.66); ball((0,-.64,1.5),(.12,.06,.1),mat((255,110,170),.6),g.chest); return g
+    g = Person(**{**NITE,**k}); rollers(g); k.get('legs',True) and cyl((0,0,-1.0),(0,0,.7),.98,mat((150,200,250),.85),g.chest,.66); ball((0,-.64,1.5),(.12,.06,.1),mat((255,110,170),.6),g.chest); return g
 def cap_(p, c=(70,110,220)):
     a = mat(c,.85); cyl((0,.02,.5),(0,.02,.74),1.0,WHITE(),p.head,.97,.08); tube([(0,.02,.7),(.1,.02,1.3),(.7,0,1.7),(1.25,-.1,1.2)],[.93,.66,.34,.1],a,p.head); ball((1.27,-.1,1.1),.2,WHITE(),p.head)
 def pin():
@@ -194,7 +194,7 @@ def gran():
     world((110,90,150),.75); cam = camera(); light((-4,-9,8),(0,0,4),900,4,(1,.92,.82)); light((5,-6,5),(0,0,4),320,3,(.75,.85,1)); box((0,4,5),(24,.3,16),mat((214,150,180),.95),bev=0); [box((x*.9,3.82,5),(.3,.05,16),mat((236,186,206),.95),bev=0) for x in range(-7,8)]; box((0,0,-.1),(24,14,.2),mat((120,84,58),.7),bev=0); box((0,2.9,2.3),(5.4,.3,3.6),mat((120,74,44),.6,0,.2,4)); box((0,.8,1.0),(5.0,4.2,1.0),WHITE(),bev=.2); q_ = box((0,-.1,1.55),(5.2,2.9,.6),mat((120,190,150),.95,0,.5,5),bev=.25); box((0,2.0,1.95),(3.0,1.0,.7),WHITE(),bev=.25); sign(['BLESS','DIS','HOUSE'],1.5,1.8,(-2.0,3.75,6.6),(255,246,225),(190,40,70)); cyl((2.3,3.75,6.9),(2.3,3.6,6.9),.75,mat((130,80,46),.5)); cyl((2.3,3.62,6.9),(2.3,3.55,6.9),.63,WHITE()); [cyl((2.3,3.5,6.9),(2.3+a,3.5,6.9+b),.05,BLACK()) for a,b in ((.22,.36),(0,.5))]
     g = Gran(); p = pin(); bk = empty((0,0,0)); tl = mat((120,190,150),.95,0,.5,5); tube([(-2.4,0,0),(-1,-.3,.5),(.6,.2,.1),(2.4,-.2,.5)],[.3,.8,.7,.3],tl,bk); ft = [(ball((0,0,-50),(.07,.03,.2),WHITE(),seg=8),random.uniform(-2.5,2.5),random.uniform(2,6),random.random()) for _ in range(34)]; sp_ = [(tube([(sin(a)*3.4,2.5,cos(a)*3.4),(sin(a)*6,2.5,cos(a)*6)],.07,WHITE()),a) for a in (i*pi/7 for i in range(14))]
     def f(t, T):
-        q = cl(t/.55); z = lerp(-1.0,3.2,1-(1-q)**2.5)+.18*sin(t*7)*(q>=1); y_ = lerp(.8,-3.4,sm(t/1.3)); w = sin(t*17); e = T > 21.9; bk.location = (0,-.2-1.5*q,1.8+6.5*q-9*q*q*.9); bk.rotation_euler = (rad(200*q),0,0); q_.hide_render = True
+        q = cl(t/.55); z = lerp(-1.0,1.6,1-(1-q)**2.5)+.18*sin(t*7)*(q>=1); y_ = lerp(.8,-3.4,sm(t/1.3)); w = sin(t*17); e = T > 21.9; bk.location = (0,-.2-1.5*q,1.8+6.5*q-9*q*q*.9); bk.rotation_euler = (rad(200*q),0,0); q_.hide_render = True
         g.pose(loc=(0,y_,z-.2),rot=(rad(0)-16,5*sin(t*6),0),L=(-1.2,-1.0,2.0) if not e else (-1.3,-.9,1.4),R=(1.2,-1.0,2.5+.35*w),pr=(1,0,0),head=(-4,4*w*.5,0),look=(0,0),lids=(1,1),brow=(-.3,-.3),tilt=(1.1,1.1),mouth='flat',amt=.75+.3*abs(w),legs=(-28+20*w,-28-20*w)); hold(p,g,1,(.1,-.1,.35),(0,20+28*w,0)); p.scale = (1.5,)*3
         for o,x,v,ph in ft: u = t+ph*.3; o.location = (x+.5*sin(u*5+ph*9),-.6-ph*2,1.8+v*u-2.4*u*u); o.rotation_euler = (u*5,u*3+ph,0)
         for o,a in sp_: o.location = (0,0,4.6); s_ = 1+.12*sin(t*20+a*3); o.scale = (s_,1,s_)
@@ -207,6 +207,7 @@ def lights():
         box((x,10.05,z),(2.7,.2,2.7),WHITE(),bev=.05); box((x,9.98,z),(2.35,.2,2.35),dk); p = box((x,9.95,z),(2.35,.2,2.35),bo if i == 5 else on); q = [Gran(legs=False,scale=.72),None,None,None,None,None][0] if i == 0 else Person(**{**(SUIT,CURL,MUM,LAD)[i-1],'scale':.72,'legs':False,**({'top':(90,130,220)} if i == 1 else {})}) if i < 5 else Person(skin=(240,190,160),top=(215,245,40),hat='bobby',hivis=True,tash=True,haircol=(150,80,30),scale=.72,legs=False)
         if i in (1,4): cap_(q,(70,110,220) if i == 1 else (60,160,90))
         box((x,8.8,z-1.5),(2.9,.9,.75),mat((150,92,54),.6)) ; [ball((x+(j-2)*.55,8.6,z-1.05),.24,mat(((250,70,90),(255,210,40),(250,120,200))[j%3],.7)) for j in range(5)]; ps.append((p,q,x,z,t0))
+    [setattr(o,'hide_render',True) for _,q,*_ in ps for o in q.chest.children if abs(o.location.z-.15) < .01 and abs(o.scale.z-.5) < .01]
     wg = [ball((0,0,-50),(.34,.2,.2),mat((40,90,255),.2,emit=3),ps[5][1].head)]; wg[0].location = (0,0,1.85); bl = light((1.75,4,6.5),(1.75,10,6),0,2,(.2,.4,1)); pn_ = pin(); sh = sun((40,0,-30),.9,(.7,.78,1))
     def f(t, T):
         for i,(p,q,x,z,t0) in enumerate(ps):
