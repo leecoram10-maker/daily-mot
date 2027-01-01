@@ -21,6 +21,7 @@ for L in LINES:
         cur.append(w)
     SPLIT.append(cur)
 CAPS = [(c[0][1]-.04, min(c[-1][2]+.35, SPLIT[i+1][0][1]-.04) if i+1 < len(SPLIT) else c[-1][2]+.3, c) for i, c in enumerate(SPLIT)]
+REW = (30.28, 24.84, 6)  # rewind starts, footage it plays backwards from, speed
 YS = {'ring':330, 'pig':300, 'wheel':None, 'chill':None, 'deny':1370, 'zip':1400, 'brum':1370}
 def shot(t): i = round(t*FPS); return next((s for s in SHOTS if round(s[1]*FPS) <= i < round(s[2]*FPS)), SHOTS[-1])
 def caption(im, t):
@@ -104,7 +105,7 @@ def base(i):
 def frame(i):
     t = i/FPS+1e-4; n = shot(t)[0]; i = min(i, round(SHOTS[-1][2]*FPS)-1)
     if n == 'REWIND':
-        j = i-round(30.28*FPS); s = round(24.84*FPS)-1; im = base(s-j*6); im = im.resize((W,H), Image.LANCZOS); random.seed(j)
+        j = i-round(REW[0]*FPS); s = round(REW[1]*FPS)-1; im = base(s-j*REW[2]); im = im.resize((W,H), Image.LANCZOS); random.seed(j)
         for _ in range(9):
             y = random.randint(0,H-60); h = random.randint(12,60); dx = random.randint(-130,130); im.paste(ImageChops.offset(im.crop((0,y,W,y+h)), dx, 0), (0,y))
         r, g, b = im.split(); im = Image.merge('RGB', (ImageChops.offset(r,12,0),g,ImageChops.offset(b,-12,0))); d = ImageDraw.Draw(im, 'RGBA')
@@ -113,9 +114,10 @@ def frame(i):
         d.text((W/2,1180), 'REWIND', font=F(150), fill=WHT, anchor='mm', stroke_width=12, stroke_fill=BLK); return im
     im = base(i).resize((W,H), Image.LANCZOS).filter(ImageFilter.UnsharpMask(2,45,2)); k = max([0]+[math.exp(-(t-h)*11) for h in HITS if t >= h])
     if k > .04: m = int(30*k); im = im.crop((m,int(m*16/9),W-m,H-int(m*16/9))).resize((W,H), Image.BICUBIC)
-    cards(im, t, n); caption(im, t); return im
+    im = post(im, t, n); cards(im, t, n); caption(im, t); return im
 STILL = '--still' in sys.argv
-if __name__ == '__main__':
+def post(im, t, n): return im
+def main():
     if STILL:
         o = sys.argv[-1]; os.makedirs(o, exist_ok=True)
         for t in sys.argv[sys.argv.index('--still')+1].split(','): i = int(float(t)*FPS); frame(i).save(f'{o}/{i:05d}.jpg', quality=92)
@@ -124,3 +126,4 @@ if __name__ == '__main__':
         with Pool(4) as P:
             for b in P.imap(lambda_ := frame, range(N), chunksize=4): p.stdin.write(b.tobytes())
         p.stdin.close(); p.wait()
+if __name__ == '__main__': main()

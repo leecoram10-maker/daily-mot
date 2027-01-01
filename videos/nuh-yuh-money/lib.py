@@ -97,7 +97,7 @@ class Eyes:
         """look: right/up in viewer terms. lids: 1 wide, 0 half, -1 shut. brow: raise. tilt: + = angry"""
         for i, g in enumerate(s.g):
             sd = -1 if i == 0 else 1
-            g.rotation_euler = (rad(-look[1]*32),0,rad(look[0]*36)); s.l[i].rotation_euler = (rad(-(lids[i]*62 if lids[i] > 0 else lids[i]*68)),rad(roll[i]),0)
+            g.rotation_euler = (rad(-look[1]*32),0,rad(look[0]*36)); g.scale = (.86,)*3 if lids[i] < -.5 else (1,)*3; s.l[i].rotation_euler = (rad(-(lids[i]*62 if lids[i] > 0 else lids[i]*68)),rad(roll[i]),0)
             e, p = s.b[i]; e.location = p+Vector((0,0,brow[i]*.16)); e.rotation_euler = (0,rad(-sd*tilt[i]*24),0)
 
 class Arm:
@@ -133,7 +133,7 @@ class Person:
     """feet at root origin, about 5.3 tall, head radius about .95"""
     H = 4.3
     def __init__(s, skin=(236,178,140), top=(60,150,150), bottom=(50,55,80), hair='mop', haircol=(74,46,28), hat=None, shades=False, chain=False, hivis=False, bare=False, tash=False, shoe=(30,30,34), lashes=False, glasses=False, iris=(70,110,150), scale=1, legs=True, belly=1, trunks=False, sit=False):
-        s.root = empty(); s.root.scale = (scale,)*3; s.chest = empty((0,0,1.5), s.root); s.head = empty((0,0,s.H-1.5), s.chest); sk = mat(skin,.5); tp = sk if bare else mat(top,.75); bt = mat(bottom,.8); h = s.head; c = s.chest
+        s.leg = []; s.root = empty(); s.root.scale = (scale,)*3; s.chest = empty((0,0,1.5), s.root); s.head = empty((0,0,s.H-1.5), s.chest); sk = mat(skin,.5); tp = sk if bare else mat(top,.75); bt = mat(bottom,.8); h = s.head; c = s.chest
         # body
         ball((0,0,.95), (.86*belly,.6*belly,1.05), tp, c); ball((0,0,.15), (.8*belly,.58*belly,.5), bt, c); cyl((0,0,1.7),(0,0,2.2), .3, sk, c)
         if hivis:
@@ -142,9 +142,10 @@ class Person:
             for q in (-1,1): tube([(q*.42,-.5,.7),(q*.43,-.56,1.2),(q*.36,-.36,1.75)], .06, sv, c)
         if legs:
             for q in (-1,1):
-                if trunks: cyl((q*.38,0,1.6),(q*.41,0,.85), .33, bt, s.root, .36); cyl((q*.39,0,1.0),(q*.4,0,.2), .24, sk, s.root, .18)
-                else: cyl((q*.38,0,1.6),(q*.4,0,.25), .33, bt, s.root, .25)
-                ball((q*.42,-.16,.15), (.27,.45,.18), sk if trunks else mat(shoe,.5), s.root)
+                g = empty((q*.38,0,1.55), s.root); s.leg.append(g)
+                if trunks: cyl((0,0,.05),(q*.03,0,-.7), .33, bt, g, .36); cyl((q*.01,0,-.55),(q*.02,0,-1.35), .24, sk, g, .18)
+                else: cyl((0,0,.05),(q*.02,0,-1.3), .33, bt, g, .25)
+                ball((q*.04,-.16,-1.4), (.27,.45,.18), sk if trunks else mat(shoe,.5), g)
         if sit:
             for q in (-1,1): cyl((q*.4,-.1,.1),(q*.55,-1.5,.06), .36, bt, c, .3); ball((q*.55,-1.5,.06),.31,bt,c); cyl((q*.55,-1.5,.05),(q*.56,-1.6,-1.2),.28,bt,c,.24)
         if chain: torus((0,-.16,1.55), .5, .055, GOLD(), c, (rad(28),0,0)); ball((0,-.68,1.28), (.14,.05,.14), GOLD(), c)
@@ -200,11 +201,13 @@ class Person:
         s.arm = [Arm(c, (q*.84,0,1.42), q, .98, .235, tp, sk, .25, cuff=None if bare else mat([int(v*.8) for v in top],.8)) for q in (-1,1)]
         s.rest()
     def rest(s): s.pose()
-    def pose(s, loc=(0,0,0), rot=(0,0,0), lean=(0,0,0), head=(0,0,0), L=(-1.15,-.1,-.15), R=(1.15,-.1,-.15), look=(0,0), lids=(.8,.8), brow=(0,0), tilt=(0,0), roll=(0,0), mouth='smile', amt=0, pl=None, pr=None, point=(False,False), squash=1):
+    def pose(s, loc=(0,0,0), rot=(0,0,0), lean=(0,0,0), head=(0,0,0), L=(-1.15,-.1,-.15), R=(1.15,-.1,-.15), look=(0,0), lids=(.8,.8), brow=(0,0), tilt=(0,0), roll=(0,0), mouth='smile', amt=0, pl=None, pr=None, point=(False,False), squash=1, legs=(0,0), cross=0):
         """angles in degrees; L/R are hand targets in chest space (chest origin is the hips), L = viewer's left"""
         s.root.location = loc; s.root.rotation_euler = [rad(a) for a in rot]; s.chest.rotation_euler = [rad(a) for a in lean]; s.head.rotation_euler = [rad(a) for a in head]
         s.head.scale = (1/math.sqrt(squash),1/math.sqrt(squash),squash)
         s.arm[0].to(L, pl, point=point[0]); s.arm[1].to(R, pr, point=point[1]); s.eyes.set(look, lids, brow, tilt, roll); s.mouth.set(mouth, amt)
+        for g, a in zip(s.leg, legs): g.rotation_euler = (rad(a),0,0)
+        for g, q in zip(s.eyes.g, (1,-1)): g.rotation_euler.z += rad(cross*q)
 
 def flag_img():
     A = 1600; im = Image.new('RGB', (A,A), (0,155,58)); d = ImageDraw.Draw(im); d.polygon([(0,0),(A/2,A/2),(0,A)], fill=(8,8,8)); d.polygon([(A,0),(A/2,A/2),(A,A)], fill=(8,8,8))
@@ -214,7 +217,7 @@ class LawMan(Person):
     """the character from ../di-law-man, full body, with the same posing controls"""
     H = 4.45
     def __init__(s, snorkel=False, shades=False, scale=1, bare=False):
-        random.seed(4); s.root = empty(); s.root.scale = (scale,)*3; s.chest = empty((0,0,1.5), s.root); H = s.head = empty((0,0,s.H-1.5), s.chest); c = s.chest
+        random.seed(4); s.leg = []; s.root = empty(); s.root.scale = (scale,)*3; s.chest = empty((0,0,1.5), s.root); H = s.head = empty((0,0,s.H-1.5), s.chest); c = s.chest
         SK = mat((122,74,44),.45); LID = mat((104,60,35),.5); HAIR = mat((38,23,16),.85,0,.9,14); WIG = mat((226,216,192),.8,0,.35,22); WD = mat((196,183,155),.85); ROBE = mat((24,24,30),.7); RYG = [mat(k,.5) for k in ((214,24,36),(255,200,10),(0,140,62))]
         RX, RY, RZ = 1.0,.92,1.14; sy = lambda x, z, o=0: -RY*math.sqrt(max(0,1-(x/RX)**2-(z/RZ)**2))-o; my = lambda x, z, o=0: min(sy(x,z), -.1-.74*math.sqrt(max(0,1-(x/.72)**2-((z+.62)/.6)**2)))-o
         ball((0,0,0),(RX,RY,RZ),SK,H); ball((0,-.1,-.62),(.72,.74,.6),SK,H)
