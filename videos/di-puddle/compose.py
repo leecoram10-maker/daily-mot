@@ -33,7 +33,7 @@ def cards(im, t, n):
     if n == 'granny' and t > 19.5: head(['GRANNY: 1ST PLACE'], t-19.5, im, 200, [108], [GOLD], True, -3)
     if n == 'law':
         if 27.0 < t < 28.44: head(['SPLASHING PEOPLE','WITH YUH CAR'], t-27.0, im, 190, [112,112], [WHT,(120,220,255)])
-        if t > 28.44: head(['CAN BE','CARELESS DRIVING'], t-28.44, im, 205, [92,124], [WHT,RED], True, 0, 'Road Traffic Act 1988, section 3')
+        if t > 28.44: head(['CAN BE','CARELESS DRIVING'], t-28.44, im, 205, [92,108], [WHT,RED], True, 0, 'Road Traffic Act 1988, section 3')
     if n == 'fine':
         if t < 31.0: head(['USUALLY...'], u, im, 200, [130], [WHT])
         else: head(['£100']+(['+ 3 POINTS'] if t > 31.9 else []), t-(31.9 if t > 31.9 else 31.0), im, 210, [170,130][:2 if t > 31.9 else 1], [RED,GOLD][:2 if t > 31.9 else 1], True)
