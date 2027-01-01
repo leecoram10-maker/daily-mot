@@ -17,22 +17,22 @@ SPLIT = []
 for L in LINES:
     cur = []
     for w in L:
-        if cur and sum(len(x[0])+1 for x in cur)+len(w[0]) > 19: SPLIT.append(cur); cur = []
+        if cur and sum(len(x[0])+1 for x in cur)+len(w[0]) > 23: SPLIT.append(cur); cur = []
         cur.append(w)
     SPLIT.append(cur)
 CAPS = [(c[0][1]-.04, min(c[-1][2]+.35, SPLIT[i+1][0][1]-.04) if i+1 < len(SPLIT) else c[-1][2]+.3, c) for i, c in enumerate(SPLIT)]
 YS = {'ring':330, 'pig':300, 'wheel':None, 'chill':None, 'deny':1370, 'zip':1400, 'brum':1370}
-def shot(t): return next((s for s in SHOTS if s[1] <= t < s[2]), SHOTS[-1])
+def shot(t): i = round(t*FPS); return next((s for s in SHOTS if round(s[1]*FPS) <= i < round(s[2]*FPS)), SHOTS[-1])
 def caption(im, t):
     y = YS.get(shot(t)[0], 1340)
     if y is None: return
     c = next((c for a, b, c in CAPS if a <= t < b), None)
     if not c: return
-    z = 104; words = [w[0].upper() for w in c]; f = F(z); sp = 26
+    z = 104; words = [w[0].upper() for w in c]; f = F(z); sp = 34
     rows, cur, x = [], [], 0
     for i, w in enumerate(words):
         l = f.getlength(w)
-        if cur and x+l > 860: rows.append(cur); cur, x = [], 0
+        if cur and x+l > 920: rows.append(cur); cur, x = [], 0
         cur.append((i, w, l)); x += l+sp
     rows.append(cur); d = ImageDraw.Draw(im); act = max([0]+[i for i, w in enumerate(c) if t >= w[1]-.03])
     for r, row in enumerate(rows):
@@ -79,7 +79,7 @@ def cards(im, t, n):
         if t > 32.4: put(im, c, W/2, 330, pop(t-32.4))
         head(['3:00 AM'], u, im, 180 if t > 32.4 else 290, [110 if t > 32.4 else 190], [WHT])
     if n == 'save':
-        nm = "DON'T ANSWER"; m = int(cl((t-39.3)/.75)*len(nm)); c, d = card(800, 300, CRM, GRN); d.ellipse((50,85,210,245), fill=(20,80,160)); d.text((130,168), '£', font=F(120), fill=WHT, anchor='mm'); txt(d, 250, 62, 'NEW CONTACT', 46, (110,110,118), an='lm'); d.text((255,172), nm[:m]+('|' if int(t*4)%2 and m < len(nm) else ''), font=F(82), fill=RED, anchor='lm'); d.text((255,258), 'DEFINITELY NOT DI BANK', font=F(34), fill=(130,130,138), anchor='lm') if m >= len(nm) else None
+        nm = "DON'T ANSWER"; m = int(cl((t-39.3)/.75)*len(nm)); c, d = card(800, 300, CRM, GRN); d.ellipse((50,85,210,245), fill=(20,80,160)); d.text((130,168), '£', font=F(120), fill=WHT, anchor='mm'); txt(d, 250, 62, 'NEW CONTACT', 46, (110,110,118), an='lm'); d.text((255,172), nm[:m]+('|' if int(t*4)%2 and m < len(nm) else ''), font=F(74), fill=RED, anchor='lm'); d.text((255,258), 'DEFINITELY NOT DI BANK', font=F(34), fill=(130,130,138), anchor='lm') if m >= len(nm) else None
         put(im, c, W/2, 300, pop(u-.2))
     if n == 'court' and t > 46.0: head(['STILL','THEIRS'], t-46.0, im, 400, [200,200], [WHT,GOLD], True, 3, 'Theft Act 1968, section 5(4)')
     if n == 'cell':
@@ -120,7 +120,7 @@ if __name__ == '__main__':
         o = sys.argv[-1]; os.makedirs(o, exist_ok=True)
         for t in sys.argv[sys.argv.index('--still')+1].split(','): i = int(float(t)*FPS); frame(i).save(f'{o}/{i:05d}.jpg', quality=92)
     else:
-        N = int(DUR*FPS); p = subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-c:v','libx264','-preset','medium','-crf','18','-pix_fmt','yuv420p',sys.argv[2]], stdin=subprocess.PIPE)
+        N = int(DUR*FPS); p = subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-c:v','libx264','-preset','medium','-crf','21','-pix_fmt','yuv420p',sys.argv[2]], stdin=subprocess.PIPE)
         with Pool(4) as P:
             for b in P.imap(lambda_ := frame, range(N), chunksize=4): p.stdin.write(b.tobytes())
         p.stdin.close(); p.wait()

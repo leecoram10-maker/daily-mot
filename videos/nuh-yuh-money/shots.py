@@ -128,6 +128,11 @@ def smug():
         tub(t); e = 1.92; k = back((t-e)/.3) if t > e else 0; sp(t-e, 0 < t-e < 1.1); z = lerp(-4.2+.75*sm((t-.9)/.5),-.1,k); sub = 0
         y.pose(loc=(-.95,-.1,-.5+.04*sin(t*3)), rot=(0,-6,6), head=(3*sin(t*3),-6*(1-k),0+22*k), L=(-1.5,-.5,1.55), R=(.55,-1.15,1.45+.1*sin(t*3)), look=(.9*k,0), mouth='smirk' if k<.5 else 'flat', amt=0 if k<.5 else .4); y.shades.location = (0,0,.28*k); dr.location = (.55,-1.35,1.62+.1*sin(t*3)); dr.rotation_euler = (0,.15*sin(t*3),0)
         m.pose(loc=(.78,-.05,z+sub+.03*sin(t*5)), head=(0,0,-16+2*sin(t*6)), look=(-.75,-.05), lids=(.02,.35), tilt=(.5,-.3), brow=(-.1,.8), mouth='smirk', amt=(.25+.8*env(T)) if t>e+.1 else 0, L=(-.7,-1.1,.6), R=(.7,-1.1,.6))
+        if t < e:
+            for o in m.root.children_recursive: o.hide_render = o not in (m.snork, m.ring_)
+        else:
+            for o in m.root.children_recursive:
+                if o not in m.mouth.o.values() and o.parent != m.mouth.g: o.hide_render = False
         q = sm((t-e)/.4); cam((-.25,-12.6+1.1*q,4.5),(-.25,0,3.6),50)
     return f
 def wheel():
