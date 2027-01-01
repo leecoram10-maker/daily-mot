@@ -1,0 +1,8 @@
+{
+  "name": "day-two",
+  "private": true,
+  "description": "Source for the 62-second Silverback Steve short 'Day Two'",
+  "scripts": { "sprites": "node sprites.js", "audio": "python3 timeline.py && python3 mix.py", "video": "mkdir -p parts && bash build-video.sh" },
+  "dependencies": { "@fontsource/archivo-black": "^5.0.0" },
+  "devDependencies": { "playwright": "*" }
+}
