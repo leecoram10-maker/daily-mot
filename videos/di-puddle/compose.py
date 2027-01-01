@@ -52,6 +52,6 @@ def cards(im, t, n):
         for s, tt, bg in (('GUILTY',44.84,RED),('NOT GUILTY',45.74,GRN)):
             if t > tt: c, d = card(800, 170, bg, WHT, 85); txt(d, 400, 84, s, 128, WHT); put(im, c, W/2, 210+(bg == GRN)*265, pop(t-tt)*(1+.025*math.sin((t-tt)*7)))
         if t > 45.56: head(['OR'], t-45.56, im, 342, [76], [GOLD])
-        if t > 46.45: head(['YUH DECIDE'], t-46.45, im, 1500, [140], [GOLD], False, 0, 'England & Wales. Not legal advice.')
+        if t > 46.45: head(['YUH DECIDE'], t-46.45, im, 1120, [140], [GOLD], False, 0, 'England & Wales. Not legal advice.')
 C.post, C.cards = post, cards
 if __name__ == '__main__': C.main()

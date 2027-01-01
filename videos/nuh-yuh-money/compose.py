@@ -122,7 +122,7 @@ def main():
         o = sys.argv[-1]; os.makedirs(o, exist_ok=True)
         for t in sys.argv[sys.argv.index('--still')+1].split(','): i = int(float(t)*FPS); frame(i).save(f'{o}/{i:05d}.jpg', quality=92)
     else:
-        N = int(DUR*FPS); p = subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-c:v','libx264','-preset','medium','-crf','21','-pix_fmt','yuv420p',sys.argv[2]], stdin=subprocess.PIPE)
+        N = int(DUR*FPS); p = subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-c:v','libx264','-preset','medium','-crf',os.environ.get('CRF','21'),'-pix_fmt','yuv420p',sys.argv[2]], stdin=subprocess.PIPE)
         with Pool(4) as P:
             for b in P.imap(lambda_ := frame, range(N), chunksize=4): p.stdin.write(b.tobytes())
         p.stdin.close(); p.wait()
